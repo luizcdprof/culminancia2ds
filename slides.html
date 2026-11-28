@@ -453,7 +453,7 @@
 
         async function fetchLiveResults() {
             try {
-                const res = await fetch(API_URL);
+                const res = await fetch(API_URL + "?t=" + Date.now(), { redirect: "follow" });
                 const data = await res.json();
                 document.getElementById("slide-cnt-form").textContent = data.totalForms;
                 document.getElementById("slide-cnt-qr").textContent = data.totalQrScans;
@@ -468,7 +468,9 @@
         [CAPTURADO às ${c.hora}] <b>${c.nome}</b> | E-mail: ${maskStr(c.email)} | Rede: ${maskStr(c.social)} | Nasc: ${c.nasc}
       </div>
     `).join("");
-            } catch (e) { }
+            } catch (e) {
+                console.error("Erro ao ler planilha:", e);
+            }
         }
 
         // Mantém os dados do Slide 7 pré-carregados a cada 6 segundos
