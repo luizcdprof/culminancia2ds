@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SYS_ROOT_TERMINAL // v5.2</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #050805;
+            color: #00ff41;
+            font-family: 'Consolas', 'Courier New', monospace;
+            height: 100vh;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 62% 38%;
+            grid-template-rows: 55% 45%;
+            gap: 8px;
+            padding: 10px;
+            text-shadow: 0 0 5px rgba(0, 255, 65, 0.45);
+        }
+
+        .panel {
+            border: 1px solid #00ff41;
+            background: rgba(0, 15, 0, 0.92);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .panel-header {
+            background: #00ff41;
+            color: #050805;
+            font-weight: bold;
+            padding: 4px 8px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        /* Terminal Principal */
+        #main-panel {
+            grid-row: 1 / 3;
+        }
+
+        #main-terminal {
+            flex: 1;
+            overflow-y: auto;
+            font-size: 15px;
+            line-height: 1.45;
+            white-space: pre-wrap;
+            word-break: break-word;
+            scrollbar-width: none;
+        }
+
+        #main-terminal::-webkit-scrollbar {
+            display: none;
+        }
+
+        .prompt {
+            color: #00e5ff;
+            font-weight: bold;
+        }
+
+        .cmd-text {
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        .output-text {
+            color: #00ff41;
+            opacity: 0.9;
+        }
+
+        .warn {
+            color: #ffcc00;
+            text-shadow: 0 0 5px rgba(255, 204, 0, 0.6);
+        }
+
+        .danger {
+            color: #ff003c;
+            text-shadow: 0 0 5px rgba(255, 0, 60, 0.6);
+        }
+
+        .info {
+            color: #00e5ff;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 9px;
+            height: 17px;
+            background: #00ff41;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Barra de Progresso */
+        .progress-box {
+            border: 1px solid #00ff41;
+            height: 22px;
+            width: 100%;
+            margin: 10px 0;
+            padding: 2px;
+        }
+
+        .progress-fill {
+            background: #00ff41;
+            height: 100%;
+            width: 8%;
+            transition: width 0.4s ease;
+        }
+
+        /* Alerta Central */
+        #alert-overlay {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #050805;
+            border: 4px solid #00ff41;
+            color: #00ff41;
+            padding: 40px 70px;
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            z-index: 1000;
+            box-shadow: 0 0 60px rgba(0, 255, 65, 0.9);
+            letter-spacing: 2px;
+        }
+
+        /* Janelas Sobrepostas Ampliadas */
+        .hacked-window {
+            display: none;
+            position: fixed;
+            background: #060f0a;
+            border: 2px solid #00ff41;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.95), 0 0 20px rgba(0, 255, 65, 0.45);
+            z-index: 500;
+            animation: popIn 0.35s ease-out;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.88);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .win-bar {
+            background: #00ff41;
+            color: #050805;
+            font-weight: bold;
+            padding: 7px 12px;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .win-body {
+            padding: 18px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Janela 1: Explorador de Arquivos (Ampliada) */
+        #win-files {
+            top: 4%;
+            left: 3%;
+            width: 620px;
+        }
+
+        .folder-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .file-item {
+            border: 1px solid rgba(0, 255, 65, 0.45);
+            padding: 12px;
+            background: rgba(0, 255, 65, 0.06);
+        }
+
+        /* Janela 2: Ficha Detalhada do Sr. Burns (Ampliada) */
+        #win-employee {
+            top: 16%;
+            left: 24%;
+            width: 710px;
+            border-color: #00e5ff;
+            z-index: 510;
+        }
+
+        #win-employee .win-bar {
+            background: #00e5ff;
+        }
+
+        .emp-layout {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+
+        .emp-avatar {
+            width: 145px;
+            height: 175px;
+            border: 2px solid #00e5ff;
+            background: #031921;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px;
+            flex-shrink: 0;
+        }
+
+        .emp-details {
+            flex: 1;
+            color: #e0f7fa;
+            font-size: 14px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 14px;
+        }
+
+        .emp-full {
+            grid-column: 1 / 3;
+        }
+
+        .field-label {
+            color: #00e5ff;
+            font-weight: bold;
+            font-size: 12px;
+            display: block;
+        }
+
+        /* Janela 3: Mapa de Springfield (Ampliada) */
+        #win-map {
+            bottom: 4%;
+            right: 3%;
+            width: 630px;
+            border-color: #ffcc00;
+            z-index: 520;
+        }
+
+        #win-map .win-bar {
+            background: #ffcc00;
+        }
+
+        .map-container {
+            height: 240px;
+            border: 1px solid #ffcc00;
+            background: #0b1106;
+            position: relative;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        @keyframes pulseRing {
+            0% {
+                r: 6;
+                opacity: 1;
+            }
+
+            100% {
+                r: 24;
+                opacity: 0;
+            }
+        }
+
+        .pulse-circle {
+            animation: pulseRing 1.4s infinite ease-out;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAINEL 1: TERMINAL INTERATIVO -->
+    <div class="panel" id="main-panel">
+        <div class="panel-header">
+            <span>[ROOT@KALI-NODE-01] // BASH - INTERACTIVE SHELL</span>
+            <span>PTS/0</span>
+        </div>
+        <div id="main-terminal">
+            <div id="history"></div><span class="prompt">root@kali-node-01:~# </span><span id="current-cmd"
+                class="cmd-text"></span><span class="cursor"></span>
+        </div>
+    </div>
+
+    <!-- PAINEL 2: TRÁFEGO DE REDE -->
+    <div class="panel">
+        <div class="panel-header">
+            <span>PACKET_SNIFFER // ETH0</span>
+            <span>CAPTURING</span>
+        </div>
+        <div id="network-log" style="font-size:13px; line-height:1.5;"></div>
+    </div>
+
+    <!-- PAINEL 3: STATUS DA INVASÃO -->
+    <div class="panel">
+        <div class="panel-header">
+            <span>EXPLOIT_FRAMEWORK // SPRINGFIELD-CORE</span>
+            <span id="percent-label">8%</span>
+        </div>
+        <div style="font-size:14px; line-height:1.55;">
+            <div>TARGET_HOST: <span class="warn">10.240.88.12 [SNPP-SECTOR-7G]</span></div>
+            <div>ENCRYPTION: TLSv1.3 / AES-256-GCM</div>
+            <div class="progress-box">
+                <div class="progress-fill" id="p-bar"></div>
+            </div>
+            <div id="hash-stream">SESSION_KEY: 8f94b201c90a... [PROBING]</div>
+            <div id="status-msg" style="margin-top:8px;" class="warn">STATUS: RECONHECIMENTO EM ANDAMENTO...</div>
+        </div>
+    </div>
+
+    <!-- ALERTA CENTRAL -->
+    <div id="alert-overlay"></div>
+
+    <!-- JANELA 1: EXPLORADOR DE ARQUIVOS -->
+    <div class="hacked-window" id="win-files">
+        <div class="win-bar">
+            <span>FILE_MANAGER // \\10.240.88.12\C$\SNPP_CONFIDENCIAL</span>
+            <span>[ _ ] [ □ ] [ X ]</span>
+        </div>
+        <div class="win-body">
+            <div class="info">DIRETÓRIO REMOTO MONTADO: USINA NUCLEAR DE SPRINGFIELD</div>
+            <div class="folder-grid">
+                <div class="file-item">📁 <b>/Setor_7G_Seguranca</b><br><span
+                        style="font-size:12px;">Logs_Homer_Simpson.db (4.1 GB)</span></div>
+                <div class="file-item">📁 <b>/Cofre_Suico_Burns</b><br><span
+                        style="font-size:12px;">Chaves_Privadas_AWS.pem</span></div>
+                <div class="file-item">📁 <b>/Projeto_Bloqueio_Solar</b><br><span
+                        style="font-size:12px;">Plantas_Confidenciais.pdf</span></div>
+                <div class="file-item danger">📄 <b>senhas_diretoria_2026.xlsx</b><br><span
+                        style="font-size:12px;">[EXTRAINDO DADOS... 100%]</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JANELA 2: FICHA DETALHADA DO SR. BURNS -->
+    <div class="hacked-window" id="win-employee">
+        <div class="win-bar">
+            <span>DB_QUERY // SNPP_EXECUTIVE_PROFILE [ID #00001]</span>
+            <span>[ _ ] [ □ ] [ X ]</span>
+        </div>
+        <div class="win-body">
+            <div class="emp-layout">
+                <!-- Retrato Vetorial Estilizado Sr. Burns -->
+                <div class="emp-avatar">
+                    <svg viewBox="0 0 120 130" width="115" height="125">
+                        <!-- Fundo grade -->
+                        <rect width="120" height="130" fill="#04222c" />
+                        <!-- Terno e gravata -->
+                        <path d="M20 130 L32 92 L60 102 L88 92 L100 130 Z" fill="#1b4f5c" stroke="#00e5ff"
+                            stroke-width="1.5" />
+                        <polygon points="60,96 55,125 60,130 65,125" fill="#ff003c" />
+                        <!-- Pescoço fino -->
+                        <rect x="52" y="76" width="16" height="18" fill="#ffd633" />
+                        <!-- Cabeça careca com manchas -->
+                        <ellipse cx="60" cy="48" rx="26" ry="30" fill="#ffd633" stroke="#00e5ff" stroke-width="1.2" />
+                        <!-- Cabelo lateral grisalho -->
+                        <path d="M33 44 Q26 42 29 52 Q34 54 35 49 Z" fill="#b0bec5" />
+                        <path d="M87 44 Q94 42 91 52 Q86 54 85 49 Z" fill="#b0bec5" />
+                        <!-- Sobrancelhas franzidas -->
+                        <line x1="42" y1="36" x2="56" y2="41" stroke="#5d4037" stroke-width="2.5" />
+                        <line x1="78" y1="36" x2="64" y2="41" stroke="#5d4037" stroke-width="2.5" />
+                        <!-- Olhos -->
+                        <circle cx="49" cy="44" r="5" fill="#ffffff" />
+                        <circle cx="50" cy="44" r="2" fill="#000000" />
+                        <circle cx="71" cy="44" r="5" fill="#ffffff" />
+                        <circle cx="70" cy="44" r="2" fill="#000000" />
+                        <!-- Nariz pontudo clássico -->
+                        <path d="M58 46 L43 56 L59 58" fill="#ffd633" stroke="#c79a00" stroke-width="1.8" />
+                        <!-- Sorriso "Excelente" -->
+                        <path d="M46 66 Q60 73 74 65" fill="none" stroke="#5d4037" stroke-width="2" />
+                        <line x1="52" y1="67" x2="52" y2="70" stroke="#5d4037" stroke-width="1" />
+                        <line x1="60" y1="68" x2="60" y2="71" stroke="#5d4037" stroke-width="1" />
+                        <line x1="68" y1="67" x2="68" y2="70" stroke="#5d4037" stroke-width="1" />
+                    </svg>
+                    <span style="font-size:10px; color:#00e5ff; font-weight:bold;">ID: BURNS_CM // VERIFICADO</span>
+                </div>
+
+                <!-- Dados Cadastrais Completos -->
+                <div class="emp-details">
+                    <div class="emp-full">
+                        <span class="field-label">NOME COMPLETO:</span>
+                        <b>CHARLES MONTGOMERY PLANTAGENET SCHICKLGRUBER BURNS</b>
+                    </div>
+                    <div>
+                        <span class="field-label">CARGO / FUNÇÃO:</span>
+                        CEO &amp; Proprietário (SNPP)
+                    </div>
+                    <div>
+                        <span class="field-label">IDADE / NASCIMENTO:</span>
+                        104 anos (15/09/1922)
+                    </div>
+                    <div>
+                        <span class="field-label">E-MAIL CORPORATIVO:</span>
+                        c.burns@springfield-nuclear.com
+                    </div>
+                    <div>
+                        <span class="field-label">TELEFONE DIRETO:</span>
+                        +1 (555) 019-9901 (Ramal 01)
+                    </div>
+                    <div>
+                        <span class="field-label">CONTATO DE EMERGÊNCIA:</span>
+                        Waylon Smithers Jr.
+                    </div>
+                    <div>
+                        <span class="field-label">NÍVEL DE ACESSO:</span>
+                        <span class="warn">ROOT / CLOUD_MASTER</span>
+                    </div>
+                    <div class="emp-full">
+                        <span class="field-label">SENHA DESCRIPTOGRAFADA (SHA-256):</span>
+                        <span class="danger"><b>Excelente@Bobo1922!</b></span> &nbsp;|&nbsp; <span
+                            style="color:#00ff41;">MFA: DESATIVADO PELO USUÁRIO</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JANELA 3: MAPA DE SPRINGFIELD -->
+    <div class="hacked-window" id="win-map">
+        <div class="win-bar">
+            <span>GEO_TRACKER // SPRINGFIELD_SAT_MAP [ALVO LOCALIZADO]</span>
+            <span>[ _ ] [ □ ] [ X ]</span>
+        </div>
+        <div class="win-body">
+            <div class="map-container">
+                <!-- Mapa Vetorial de Springfield -->
+                <svg viewBox="0 0 600 240" width="100%" height="100%">
+                    <!-- Grade cartográfica -->
+                    <defs>
+                        <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(255,204,0,0.14)" stroke-width="1" />
+                        </pattern>
+                    </defs>
+                    <rect width="600" height="240" fill="url(#grid)" />
+
+                    <!-- Rio Springfield -->
+                    <path d="M 0 185 Q 140 160, 260 195 T 600 170" fill="none" stroke="#00e5ff" stroke-width="14"
+                        opacity="0.35" />
+                    <text x="195" y="198" fill="#00e5ff" font-size="10" font-family="monospace">RIO SPRINGFIELD</text>
+
+                    <!-- Ruas e Avenidas -->
+                    <line x1="40" y1="45" x2="560" y2="45" stroke="#ffcc00" stroke-width="2" opacity="0.45" />
+                    <line x1="110" y1="15" x2="110" y2="225" stroke="#ffcc00" stroke-width="2" opacity="0.45" />
+                    <line x1="340" y1="15" x2="340" y2="225" stroke="#ffcc00" stroke-width="2" opacity="0.45" />
+                    <path d="M 110 120 L 340 120 L 460 75" fill="none" stroke="#ffcc00" stroke-width="2.5"
+                        stroke-dasharray="6,4" opacity="0.75" />
+
+                    <!-- Pontos de Referência de Springfield -->
+                    <rect x="75" y="105" width="14" height="14" fill="none" stroke="#00ff41" stroke-width="1.5" />
+                    <text x="22" y="98" fill="#00ff41" font-size="10" font-family="monospace">742 EVERGREEN
+                        TERRACE</text>
+
+                    <rect x="295" y="135" width="18" height="14" fill="none" stroke="#00ff41" stroke-width="1.5" />
+                    <text x="235" y="162" fill="#00ff41" font-size="10" font-family="monospace">USINA NUCLEAR (SETOR
+                        7G)</text>
+
+                    <!-- Rota rastreada até a Mansão -->
+                    <path d="M 304 135 L 340 120 L 460 75" fill="none" stroke="#ff003c" stroke-width="2"
+                        stroke-dasharray="4,3" />
+
+                    <!-- Alvo: Mansão do Sr. Burns -->
+                    <circle cx="460" cy="75" r="16" fill="none" stroke="#ff003c" stroke-width="2"
+                        class="pulse-circle" />
+                    <circle cx="460" cy="75" r="6" fill="#ff003c" />
+                    <rect x="385" y="22" width="195" height="36" fill="rgba(20,0,5,0.9)" stroke="#ff003c"
+                        stroke-width="1.5" />
+                    <text x="393" y="37" fill="#ff003c" font-size="11" font-weight="bold" font-family="monospace">ALVO:
+                        MANSÃO SR. BURNS</text>
+                    <text x="393" y="51" fill="#ffffff" font-size="10" font-family="monospace">1000 MAMMON LANE -
+                        SPRINGFIELD</text>
+                </svg>
+            </div>
+            <div style="color:#fff8dc; font-size:14px; display:flex; justify-content:space-between;">
+                <div><b>ENDEREÇO:</b> 1000 Mammon Lane, Springfield</div>
+                <div><b>IP RESIDENCIAL:</b> <span class="danger">172.58.99.201 (RASTREADO)</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sequence = [
+            {
+                cmd: "whois springfield-nuclear.internal",
+                progress: 25,
+                output: `<span class="output-text">Domain Name: SPRINGFIELD-NUCLEAR.INTERNAL
+Registry Domain ID: 98412094_SNPP_VRSN
+Owner: BURNS ENTERPRISES / SPRINGFIELD POWER
+Name Server: NS1.SNPP-CLOUD.INTERNAL (10.240.88.2)
+Admin IP Range: 10.240.88.0/24
+Status: clientTransferProhibited</span>`
+            },
+            {
+                cmd: "nmap -sS -sV -p 22,80,443,3306 10.240.88.12",
+                progress: 48,
+                output: `<span class="output-text">Starting Nmap 7.94SVN at 2026-11-28 10:14 -03
+Nmap scan report for sector7g.springfield-nuclear (10.240.88.12)
+Host is up (0.0041s latency).
+
+PORT     STATE    SERVICE  VERSION
+22/tcp   <span class="warn">open</span>     ssh      OpenSSH 9.6p1 Ubuntu
+80/tcp   <span class="danger">filtered</span> http     nginx reverse-proxy
+443/tcp  <span class="warn">open</span>     ssl/http SNPP-CloudGateway 2.4
+3306/tcp <span class="danger">filtered</span> mysql    MySQL 8.0.36
+
+Nmap done: 1 IP address (1 host up) scanned in 2.18 seconds</span>`
+            },
+            {
+                cmd: "ufw status verbose",
+                progress: 68,
+                output: `<span class="output-text">Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+
+To                         Action      From
+--                         ------      ----
+22/tcp (OpenSSH)           ALLOW IN    10.240.88.0/24
+443/tcp (HTTPS-Cloud)      <span class="warn">ALLOW IN    Anywhere (VULN_BYPASS_DETECTED)</span>
+3306/tcp                   DENY IN     Anywhere</span>`
+            },
+            {
+                cmd: "hydra -l c.burns -P /usr/share/wordlists/rockyou.txt ssh://10.240.88.12",
+                progress: 88,
+                output: `<span class="output-text">Hydra v9.5 starting at 2026-11-28 10:15:02
+[DATA] max 16 tasks per 1 server, overall 16 tasks, 14344399 login tries
+[ATTEMPT] target 10.240.88.12 - login "c.burns" - pass "smithers" - 1 of 14344399
+<span class="warn">[22][ssh] host: 10.240.88.12   login: c.burns   password: Excelente@Bobo1922!</span>
+1 of 1 target successfully completed, 1 valid password found</span>`
+            },
+            {
+                cmd: "ssh c.burns@10.240.88.12 -i id_rsa_exploit",
+                progress: 100,
+                output: `<span class="info">Authenticating with public key "rsa-key-2026" from agent...
+Welcome to Springfield Nuclear Power Plant Cloud OS (GNU/Linux 6.8.0)
+Last login: Sat Nov 28 09:42:11 2026 from 172.58.99.201
+[!] PRIVILEGE ESCALATION SUCCESSFUL -> UID=0 (ROOT)</span>`
+            }
+        ];
+
+        let stepIdx = 0;
+        let charIdx = 0;
+        let isFinished = false;
+
+        const historyEl = document.getElementById("history");
+        const currentCmdEl = document.getElementById("current-cmd");
+        const mainTerm = document.getElementById("main-terminal");
+        const pBar = document.getElementById("p-bar");
+        const pLabel = document.getElementById("percent-label");
+        const statusMsg = document.getElementById("status-msg");
+        const alertBox = document.getElementById("alert-overlay");
+
+        document.addEventListener("keydown", (e) => {
+            if (["Space", "ArrowUp", "ArrowDown"].includes(e.code)) {
+                e.preventDefault();
+            }
+
+            if (e.key === "Escape") {
+                alertBox.style.display = "none";
+                document.querySelectorAll(".hacked-window").forEach(w => w.style.display = "none");
+                return;
+            }
+
+            if (isFinished) return;
+
+            if (["Shift", "Control", "Alt", "CapsLock", "Tab"].includes(e.key)) {
+                return;
+            }
+
+            const currentStep = sequence[stepIdx];
+
+            if (charIdx < currentStep.cmd.length) {
+                currentCmdEl.textContent += currentStep.cmd[charIdx];
+                charIdx++;
+                mainTerm.scrollTop = mainTerm.scrollHeight;
+
+                if (charIdx === currentStep.cmd.length) {
+                    executeCommand(currentStep);
+                }
+            }
+        });
+
+        function executeCommand(step) {
+            const block = document.createElement("div");
+            block.style.marginBottom = "12px";
+            block.innerHTML = `<span class="prompt">root@kali-node-01:~# </span><span class="cmd-text">${step.cmd}</span>\n${step.output}`;
+            historyEl.appendChild(block);
+
+            currentCmdEl.textContent = "";
+            charIdx = 0;
+            stepIdx++;
+
+            pBar.style.width = step.progress + "%";
+            pLabel.textContent = step.progress + "%";
+            mainTerm.scrollTop = mainTerm.scrollHeight;
+
+            if (stepIdx >= sequence.length) {
+                isFinished = true;
+                statusMsg.textContent = "STATUS: SISTEMA COMPROMETIDO // ACESSO TOTAL";
+                statusMsg.className = "danger";
+                triggerAccessGranted();
+            }
+        }
+
+        function triggerAccessGranted() {
+            setTimeout(() => {
+                alertBox.textContent = "ACCESS GRANTED // SYSTEM COMPROMISED";
+                alertBox.style.display = "block";
+
+                setTimeout(() => {
+                    alertBox.style.display = "none";
+
+                    document.getElementById("win-files").style.display = "block";
+
+                    setTimeout(() => {
+                        document.getElementById("win-employee").style.display = "block";
+                    }, 2200);
+
+                    setTimeout(() => {
+                        document.getElementById("win-map").style.display = "block";
+                    }, 4400);
+
+                }, 5000);
+            }, 600);
+        }
+
+        // Tráfego de rede contínuo
+        const netLog = document.getElementById("network-log");
+        const packets = [
+            "[TCP] 192.168.1.45:51234 -> 10.240.88.12:443 [SYN]",
+            "[TLS] Handshake ClientHello (SNI: sector7g.snpp.local)",
+            "[SCAN] Port 22 (SSH) - OPEN (OpenSSH 9.6)",
+            "[SCAN] Port 443 (HTTPS) - OPEN (TLS 1.3)",
+            "[DNS] Query AAAA springfield-nuclear.internal",
+            "[WARN] Firewall rule anomaly on interface eth0",
+            "[AUTH] Testing RSA key fingerprint SHA-256...",
+            "[ICMP] Echo request -> 10.240.88.12 (TTL=64)"
+        ];
+        let pktIdx = 0;
+        setInterval(() => {
+            const line = document.createElement("div");
+            line.textContent = packets[pktIdx % packets.length];
+            if (line.textContent.includes("WARN")) line.className = "warn";
+            netLog.appendChild(line);
+            if (netLog.children.length > 13) netLog.removeChild(netLog.firstChild);
+            pktIdx++;
+        }, 1400);
+
+        // Stream de chaves
+        const hashEl = document.getElementById("hash-stream");
+        setInterval(() => {
+            const randHash = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+            hashEl.textContent = `SESSION_KEY: ${randHash}... [ACTIVE]`;
+        }, 900);
+    </script>
+</body>
+
+</html>
