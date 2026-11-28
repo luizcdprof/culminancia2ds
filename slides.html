@@ -23,17 +23,29 @@
         }
 
         .cyber-bg {
-            position: absolute;
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             background:
-                radial-gradient(circle at 10% 20%, rgba(15, 23, 42, 0.8) 0%, rgba(3, 5, 10, 0.95) 90%),
-                linear-gradient(rgba(0, 255, 65, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 65, 0.02) 1px, transparent 1px);
+                radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.35) 0%, rgba(3, 5, 10, 0.72) 95%),
+                linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
             background-size: 100% 100%, 40px 40px, 40px 40px;
             z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Fundo Matrix bem visível em toda a apresentação */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.58;
             pointer-events: none;
         }
 
@@ -48,7 +60,7 @@
             z-index: 2;
             position: relative;
             height: 100vh;
-            animation: slideIn 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation: slideIn 0.55s cubic-bezier(0.25, 1, 0.5, 1) forwards;
         }
 
         .slide.active {
@@ -58,8 +70,8 @@
         @keyframes slideIn {
             from {
                 opacity: 0;
-                transform: scale(1.05) translateY(20px);
-                filter: blur(10px);
+                transform: scale(1.04) translateY(16px);
+                filter: blur(8px);
             }
 
             to {
@@ -71,35 +83,44 @@
 
         @keyframes blink {
             50% {
-                opacity: 0.25;
+                opacity: 0.2;
             }
         }
 
+        /* Categorias ampliadas para TV 75" */
         .badge {
-            background: rgba(0, 229, 255, 0.1);
-            border: 2px solid #00e5ff;
+            background: rgba(0, 229, 255, 0.14);
+            border: 2.5px solid #00e5ff;
             color: #00e5ff;
-            padding: 8px 24px;
+            padding: 12px 34px;
             border-radius: 99px;
-            font-size: 18px;
+            font-size: 24px;
             font-weight: 800;
-            letter-spacing: 3px;
-            margin-bottom: 30px;
+            letter-spacing: 3.5px;
+            margin-bottom: 32px;
             text-transform: uppercase;
-            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
-            text-shadow: 0 0 5px #00e5ff;
+            box-shadow: 0 0 22px rgba(0, 229, 255, 0.3);
+            text-shadow: 0 0 8px rgba(0, 229, 255, 0.7);
+        }
+
+        .badge.danger-badge {
+            background: rgba(244, 63, 94, 0.15);
+            border-color: #f43f5e;
+            color: #fb7185;
+            box-shadow: 0 0 22px rgba(244, 63, 94, 0.3);
+            text-shadow: 0 0 8px rgba(244, 63, 94, 0.7);
         }
 
         h1 {
-            font-size: 110px;
+            font-size: 112px;
             font-weight: 900;
             letter-spacing: -2px;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
             line-height: 1;
             background: linear-gradient(90deg, #00ff41, #00e5ff, #38bdf8);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 20px rgba(0, 255, 65, 0.3));
+            filter: drop-shadow(0 0 24px rgba(0, 255, 65, 0.35));
             text-transform: uppercase;
         }
 
@@ -109,15 +130,44 @@
             margin-bottom: 35px;
             color: #f8fafc;
             letter-spacing: -1px;
-            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
         }
 
         p.sub {
             font-size: 32px;
-            color: #94a3b8;
+            color: #cbd5e1;
             max-width: 1200px;
             line-height: 1.5;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Destaque específico Slide 3 */
+        .s3-title {
+            font-size: 80px;
+            font-weight: 900;
+            margin-bottom: 42px;
+            line-height: 1.15;
+            background: linear-gradient(90deg, #ffffff 20%, #fb7185 85%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 18px rgba(244, 63, 94, 0.25));
+        }
+
+        .s3-sub-top {
+            font-size: 38px;
+            color: #e2e8f0;
+            max-width: 1150px;
+            line-height: 1.55;
+            margin-bottom: 28px;
+        }
+
+        .s3-sub-bottom {
+            font-size: 38px;
+            font-weight: 700;
+            color: #00e5ff;
+            max-width: 1150px;
+            line-height: 1.55;
+            text-shadow: 0 0 16px rgba(0, 229, 255, 0.3);
         }
 
         .grid-2 {
@@ -131,11 +181,11 @@
         }
 
         .card {
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(15, 23, 42, 0.88);
             border: 2px solid #1e293b;
             border-radius: 20px;
             padding: 40px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
             position: relative;
             overflow: hidden;
         }
@@ -167,7 +217,7 @@
 
         .card p,
         .card li {
-            font-size: 24px;
+            font-size: 25px;
             color: #cbd5e1;
             line-height: 1.6;
         }
@@ -178,25 +228,31 @@
         }
 
         .card li {
-            margin-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        /* Destaques coloridos nos itens da lista do Slide 5 */
+        .lead-cyan {
+            color: #38bdf8;
+            font-weight: 800;
+        }
+
+        .lead-amber {
+            color: #fbbf24;
+            font-weight: 800;
+        }
+
+        .lead-rose {
+            color: #fb7185;
+            font-weight: 800;
         }
 
         .tech-grid-overlay {
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle, rgba(0, 255, 65, 0.02) 2px, transparent 2px);
+            background: radial-gradient(circle, rgba(0, 255, 65, 0.03) 2px, transparent 2px);
             background-size: 30px 30px;
             z-index: -1;
-        }
-
-        #matrix-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.18;
         }
 
         .hacker-img-container {
@@ -301,6 +357,7 @@
             border: 1px solid #262626;
         }
 
+        /* Slide 7: Contadores com animação de fundo */
         .live-counters {
             display: flex;
             gap: 40px;
@@ -308,37 +365,91 @@
         }
 
         .counter-box {
-            background: rgba(30, 27, 75, 0.7);
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(30, 27, 75, 0.88), rgba(15, 23, 42, 0.92));
             border: 3px solid #6366f1;
-            padding: 25px 50px;
-            border-radius: 20px;
-            box-shadow: 0 0 25px rgba(99, 102, 241, 0.25);
+            padding: 28px 54px;
+            border-radius: 22px;
+            animation: pulseBlue 2.4s infinite alternate ease-in-out;
+        }
+
+        .counter-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.35), transparent);
+            transform: skewX(-22deg);
+            animation: sweepGlow 3.2s infinite ease-in-out;
         }
 
         .counter-box.red {
-            background: rgba(44, 11, 20, 0.7);
+            background: linear-gradient(135deg, rgba(65, 12, 27, 0.88), rgba(20, 8, 14, 0.92));
             border-color: #f43f5e;
-            box-shadow: 0 0 25px rgba(244, 63, 94, 0.25);
+            animation: pulseRed 2.4s infinite alternate ease-in-out;
+        }
+
+        .counter-box.red::before {
+            background: linear-gradient(90deg, transparent, rgba(244, 63, 94, 0.4), transparent);
+            animation-delay: 1.4s;
+        }
+
+        @keyframes sweepGlow {
+            0% {
+                left: -120%;
+            }
+
+            60%,
+            100% {
+                left: 160%;
+            }
+        }
+
+        @keyframes pulseBlue {
+            from {
+                box-shadow: 0 0 18px rgba(99, 102, 241, 0.25);
+            }
+
+            to {
+                box-shadow: 0 0 42px rgba(99, 102, 241, 0.65);
+            }
+        }
+
+        @keyframes pulseRed {
+            from {
+                box-shadow: 0 0 18px rgba(244, 63, 94, 0.25);
+            }
+
+            to {
+                box-shadow: 0 0 42px rgba(244, 63, 94, 0.7);
+            }
         }
 
         .c-num {
-            font-size: 82px;
+            font-size: 86px;
             font-weight: 900;
             color: #fff;
             line-height: 1;
             margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
         }
 
         .c-lbl {
-            font-size: 20px;
-            color: #cbd5e1;
+            font-size: 21px;
+            color: #e2e8f0;
             font-weight: 600;
+            position: relative;
+            z-index: 1;
         }
 
         .victim-list {
             width: 100%;
             max-width: 1200px;
-            background: rgba(15, 23, 42, 0.9);
+            background: rgba(15, 23, 42, 0.92);
             border: 2px solid #334155;
             border-radius: 16px;
             padding: 25px;
@@ -381,6 +492,60 @@
             text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8), 0 0 10px rgba(251, 191, 36, 0.25);
         }
 
+        /* Slide 9: Agradecimentos + Alerta Piscante */
+        .thanks-box {
+            max-width: 1150px;
+            margin-bottom: 45px;
+        }
+
+        .thanks-title {
+            font-size: 72px;
+            font-weight: 900;
+            color: #f8fafc;
+            margin-bottom: 18px;
+        }
+
+        .thanks-sub {
+            font-size: 32px;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        .warning-flash-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding: 24px 56px;
+            border: 4px solid #ff003c;
+            border-radius: 20px;
+            background: rgba(255, 0, 60, 0.12);
+            box-shadow: 0 0 45px rgba(255, 0, 60, 0.45);
+            animation: warningBlink 0.75s infinite alternate ease-in-out;
+        }
+
+        @keyframes warningBlink {
+            0% {
+                opacity: 0.25;
+                transform: scale(0.97);
+                box-shadow: 0 0 10px rgba(255, 0, 60, 0.2);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.03);
+                box-shadow: 0 0 55px rgba(255, 0, 60, 0.85);
+            }
+        }
+
+        .warning-text {
+            font-size: 76px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #ff003c;
+            text-shadow: 0 0 20px rgba(255, 0, 60, 0.8);
+        }
+
         .audio-indicator {
             position: fixed;
             bottom: 20px;
@@ -418,24 +583,27 @@
 
 <body>
 
+    <!-- Áudio do Suno contínuo para toda a apresentação -->
+    <audio id="bg-music" src="bgnd.mp3" loop preload="auto"></audio>
+
+    <!-- Fundo Matrix Contínuo -->
+    <canvas id="matrix-canvas"></canvas>
     <div class="cyber-bg"></div>
 
-    <!-- SLIDE 1: CAPA (Matrix) -->
+    <!-- SLIDE 1: CAPA -->
     <div class="slide active">
-        <canvas id="matrix-canvas"></canvas>
-        <div class="badge">Votação &amp; Revelação ao Vivo</div>
+        <div class="badge">Projeto de Culminância 2026</div>
         <h1>CYBERSECURITY</h1>
-        <p class="sub" style="font-size: 40px; color: #fff; font-weight: 800; margin-bottom: 8px;">Desenvolvimento de
+        <p class="sub" style="font-size: 42px; color: #fff; font-weight: 800; margin-bottom: 10px;">Desenvolvimento de
             Sistemas</p>
-        <p class="sub" style="font-size: 24px; color: #64748b; font-weight: 600;">Projeto de Culminância 2026 — 2DS Vila
-            Bela</p>
+        <p class="sub" style="font-size: 28px; color: #00e5ff; font-weight: 700;">2DS Vila Bela</p>
         <div
-            style="margin-top: 40px; color: #00ff41; font-size: 18px; font-weight: bold; animation: blink 1.5s infinite;">
-            PRESSIONE [M] PARA ATIVAR A TRILHA SONORA • USE AS SETAS PARA NAVEGAR
+            style="margin-top: 44px; color: #00ff41; font-size: 18px; font-weight: bold; animation: blink 1.5s infinite;">
+            CLIQUE NA TELA OU PRESSIONE [M] PARA ATIVAR O SOM • [+] [-] VOLUME • SETAS NAVEGAM
         </div>
     </div>
 
-    <!-- SLIDE 2: O ESTEREÓTIPO COM GLITCH REALISTA -->
+    <!-- SLIDE 2: O ESTEREÓTIPO COM GLITCH -->
     <div class="slide">
         <div class="badge">A Ilusão</div>
         <h2>O Hacker de Hollywood</h2>
@@ -449,10 +617,12 @@
 
     <!-- SLIDE 3: DISTRAÇÃO (AS BALACLAVAS) -->
     <div class="slide">
-        <div class="badge" style="border-color:#f43f5e; color:#fb7185;">A Distração</div>
-        <h2 style="font-size: 78px; margin-bottom: 40px;">Você saberia identificar uma ameaça aqui agora?</h2>
-        <p class="sub" style="font-size: 38px; line-height: 1.6; color: #cbd5e1; max-width: 1100px;">
-            Nós fomos condicionados a procurar o óbvio. Quem se esconde, quem age de forma suspeita...<br><br>
+        <div class="badge danger-badge">A Distração</div>
+        <div class="s3-title">Você saberia identificar uma ameaça aqui agora?</div>
+        <p class="s3-sub-top">
+            Nós fomos condicionados a procurar o óbvio: quem se esconde, quem age de forma suspeita...
+        </p>
+        <p class="s3-sub-bottom">
             Mas na vida real, o perigo raramente usa capuz ou balaclava. O invasor de verdade quer que você olhe para o
             lado errado.
         </p>
@@ -487,12 +657,13 @@
                 <div class="tech-grid-overlay"></div>
                 <h3>O Golpe da Fadiga</h3>
                 <ul>
-                    <li><b>Acesso de confiança:</b> Um invasor conseguiu a senha inicial de um funcionário por fraude.
+                    <li><span class="lead-cyan">Acesso de confiança:</span> Um invasor conseguiu a senha inicial de um
+                        funcionário por fraude.</li>
+                    <li><span class="lead-amber">Fadiga de MFA:</span> O invasor começou a disparar dezenas de
+                        notificações de autenticação no celular do funcionário.</li>
+                    <li><span class="lead-rose">Ligação Falsa:</span> Fingindo ser do suporte de TI, o invasor convenceu
+                        a vítima de que aquilo era necessário para estabilizar a rede. A vítima aceitou. A Cisco caiu.
                     </li>
-                    <li><b>Fadiga de MFA:</b> O invasor começou a disparar dezenas de notificações de autenticação no
-                        celular do funcionário.</li>
-                    <li><b>Ligação Falsa:</b> Fingindo ser do suporte de TI, o invasor convenceu a vítima de que aquilo
-                        era necessário para estabilizar a rede. A vítima aceitou. A Cisco caiu.</li>
                 </ul>
             </div>
             <div class="phone-mockup">
@@ -545,7 +716,7 @@
 
     <!-- SLIDE 7: REVELAÇÃO DO EXPERIMENTO PRÁTICO -->
     <div class="slide">
-        <div class="badge" style="border-color:#f43f5e; color:#fb7185;">Experimento Prático • Ao Vivo</div>
+        <div class="badge danger-badge">Experimento Prático • Ao Vivo</div>
         <h2>Enquanto vocês olhavam para as balaclavas...</h2>
         <div class="live-counters">
             <div class="counter-box">
@@ -571,76 +742,99 @@
         <div class="quote">"Uma corrente é tão forte quanto seu elo mais fraco."</div>
     </div>
 
+    <!-- SLIDE 9: AGRADECIMENTOS + ALERTA FINAL (TRAVADO) -->
+    <div class="slide">
+        <div class="badge">Encerramento</div>
+        <div class="thanks-box">
+            <div class="thanks-title">Obrigado pela atenção!</div>
+            <p class="thanks-sub">
+                <b style="color:#00e5ff;">Turma 2DS Vila Bela</b><br>
+                Curso Técnico em Desenvolvimento de Sistemas<br>
+                Projeto de Culminância 2026
+            </p>
+        </div>
+
+        <div class="warning-flash-wrap">
+            <!-- Símbolo padrão de Warning (Esquerda) -->
+            <svg width="86" height="86" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L1 21H23L12 2Z" fill="#ff003c" stroke="#ffffff" stroke-width="1.5"
+                    stroke-linejoin="round" />
+                <rect x="11" y="9" width="2" height="6" rx="1" fill="#ffffff" />
+                <circle cx="12" cy="17.5" r="1.2" fill="#ffffff" />
+            </svg>
+
+            <div class="warning-text">CUIDADO!</div>
+
+            <!-- Símbolo padrão de Warning (Direita) -->
+            <svg width="86" height="86" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L1 21H23L12 2Z" fill="#ff003c" stroke="#ffffff" stroke-width="1.5"
+                    stroke-linejoin="round" />
+                <rect x="11" y="9" width="2" height="6" rx="1" fill="#ffffff" />
+                <circle cx="12" cy="17.5" r="1.2" fill="#ffffff" />
+            </svg>
+        </div>
+    </div>
+
     <!-- Controles e Navegação -->
     <div class="audio-indicator" id="audio-btn" onclick="toggleMusic()">
-        <span id="audio-icon">🔇</span> <span id="audio-text">Trilha Cyberpunk Off [M]</span>
+        <span id="audio-icon">🔇</span> <span id="audio-text">Trilha Off [M] (Vol: 40%)</span>
     </div>
-    <div class="footer-nav" id="slide-indicator">Slide 1 / 8 (Use ← →)</div>
+    <div class="footer-nav" id="slide-indicator">Slide 1 / 9 (Use ← →)</div>
 
     <script>
         const API_URL = "https://script.google.com/macros/s/AKfycbyE_ztyWw4ChlBYGy8s5TZ9-s8DK-B9tCRbceLiFkW7IrHb8LPFcF5tQpTCJLtukLkiMw/exec";
         const slides = document.querySelectorAll(".slide");
         let current = 0;
 
-        // === MOTOR DE ÁUDIO PROCEDURAL (WEB AUDIO API - 100% OFFLINE) ===
-        let audioCtx = null;
-        let musicPlaying = false;
-        let droneInterval = null;
+        // === CONTROLE DA MÚSICA DO SUNO (bgnd.mp3) CONTÍNUA ===
+        const bgMusic = document.getElementById("bg-music");
+        const audioBtn = document.getElementById("audio-btn");
+        const audioIcon = document.getElementById("audio-icon");
+        const audioText = document.getElementById("audio-text");
+        bgMusic.volume = 0.4;
+        let userMuted = false;
 
-        function initAudio() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function updateAudioUI(isPlaying) {
+            const pct = Math.round(bgMusic.volume * 100);
+            if (isPlaying) {
+                audioIcon.textContent = "🔊";
+                audioText.textContent = `Trilha On [M] (Vol: ${pct}%)`;
+                audioBtn.classList.add("active");
+            } else {
+                audioIcon.textContent = "🔇";
+                audioText.textContent = `Trilha Off [M] (Vol: ${pct}%)`;
+                audioBtn.classList.remove("active");
             }
-            if (audioCtx.state === "suspended") {
-                audioCtx.resume();
+        }
+
+        function startBgMusic() {
+            if (!userMuted && bgMusic.paused) {
+                bgMusic.play().then(() => updateAudioUI(true)).catch(() => updateAudioUI(false));
             }
         }
 
         function toggleMusic() {
-            initAudio();
-            const audioBtn = document.getElementById("audio-btn");
-            const audioIcon = document.getElementById("audio-icon");
-            const audioText = document.getElementById("audio-text");
-
-            if (musicPlaying) {
-                clearInterval(droneInterval);
-                audioIcon.textContent = "🔇";
-                audioText.textContent = "Trilha Cyberpunk Off [M]";
-                audioBtn.classList.remove("active");
-                musicPlaying = false;
+            if (!bgMusic.paused) {
+                bgMusic.pause();
+                userMuted = true;
+                updateAudioUI(false);
             } else {
-                playCyberPulse();
-                droneInterval = setInterval(playCyberPulse, 2000);
-                audioIcon.textContent = "🔊";
-                audioText.textContent = "Trilha Cyberpunk On [M]";
-                audioBtn.classList.add("active");
-                musicPlaying = true;
+                userMuted = false;
+                bgMusic.play().then(() => updateAudioUI(true)).catch(() => { });
             }
         }
 
-        function playCyberPulse() {
-            if (!audioCtx) return;
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = "sawtooth";
-            osc.frequency.setValueAtTime(55, now);
-            osc.frequency.exponentialRampToValueAtTime(49, now + 1.9);
+        window.addEventListener("load", startBgMusic);
+        document.addEventListener("click", (e) => {
+            if (e.target.closest("#audio-btn")) return;
+            startBgMusic();
+        });
 
-            const filter = audioCtx.createBiquadFilter();
-            filter.type = "lowpass";
-            filter.frequency.setValueAtTime(160, now);
-
-            gain.gain.setValueAtTime(0.01, now);
-            gain.gain.linearRampToValueAtTime(0.18, now + 0.4);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 1.95);
-
-            osc.connect(filter);
-            filter.connect(gain);
-            gain.connect(audioCtx.destination);
-
-            osc.start(now);
-            osc.stop(now + 2.0);
+        // === EFEITOS SONOROS (TRANSIÇÃO E CHIADO ANALÓGICO DE GLITCH) ===
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === "suspended") audioCtx.resume();
         }
 
         function playTransitionSound() {
@@ -650,61 +844,103 @@
             const gain = audioCtx.createGain();
             osc.type = "sine";
             osc.frequency.setValueAtTime(220, now);
-            osc.frequency.exponentialRampToValueAtTime(45, now + 0.28);
-
-            gain.gain.setValueAtTime(0.22, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-
+            osc.frequency.exponentialRampToValueAtTime(45, now + 0.25);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
             osc.connect(gain);
             gain.connect(audioCtx.destination);
             osc.start(now);
-            osc.stop(now + 0.3);
+            osc.stop(now + 0.28);
         }
 
+        // Chiado eletrônico / falha de áudio de sinal distorcido (estilo TV/VHS/filme)
         function playGlitchSound() {
             initAudio();
-            const bufferSize = audioCtx.sampleRate * 0.25;
+            const now = audioCtx.currentTime;
+            const duration = 0.42;
+            const bufferSize = Math.floor(audioCtx.sampleRate * duration);
             const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
             const data = buffer.getChannelData(0);
+
+            // Gera estática granulada com cortes bruscos de sinal (dropouts)
+            let hold = 0;
             for (let i = 0; i < bufferSize; i++) {
-                data[i] = (Math.random() * 2 - 1) * (Math.random() > 0.7 ? 1 : 0.1);
+                const progress = i / bufferSize;
+                // Cria falhas intermitentes no áudio (silêncios abruptos + estalos)
+                const gate = (Math.sin(progress * 55) > -0.25) ? 1 : 0.05;
+                if (i % 6 === 0) {
+                    hold = (Math.random() * 2 - 1);
+                }
+                data[i] = hold * gate;
             }
 
             const noise = audioCtx.createBufferSource();
             noise.buffer = buffer;
 
-            const filter = audioCtx.createBiquadFilter();
-            filter.type = "bandpass";
-            filter.frequency.value = 1400;
+            // Filtro passa-banda agudo característico de chiado eletrônico
+            const bandpass = audioCtx.createBiquadFilter();
+            bandpass.type = "bandpass";
+            bandpass.frequency.setValueAtTime(2800, now);
+            bandpass.frequency.linearRampToValueAtTime(4200, now + duration * 0.5);
+            bandpass.frequency.linearRampToValueAtTime(1900, now + duration);
+            bandpass.Q.value = 1.8;
 
-            const gain = audioCtx.createGain();
-            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+            // Zumbido elétrico de interferência de 60Hz/120Hz por baixo do chiado
+            const hum = audioCtx.createOscillator();
+            hum.type = "sawtooth";
+            hum.frequency.setValueAtTime(120, now);
+            const humGain = audioCtx.createGain();
+            humGain.gain.setValueAtTime(0.06, now);
+            humGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
-            noise.connect(filter);
-            filter.connect(gain);
-            gain.connect(audioCtx.destination);
-            noise.start();
+            const mainGain = audioCtx.createGain();
+            mainGain.gain.setValueAtTime(0.22, now);
+            mainGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+            noise.connect(bandpass);
+            bandpass.connect(mainGain);
+            mainGain.connect(audioCtx.destination);
+
+            hum.connect(humGain);
+            humGain.connect(audioCtx.destination);
+
+            noise.start(now);
+            hum.start(now);
+            hum.stop(now + duration);
         }
 
-        // === NAVEGAÇÃO ===
+        // === NAVEGAÇÃO (TRAVADA NO ÚLTIMO SLIDE) ===
         document.addEventListener("keydown", (e) => {
+            startBgMusic();
+
             if (e.key === "ArrowRight" || e.key === " ") {
+                // Bloqueia avanço se já estiver no último slide (Slide 9)
+                if (current >= slides.length - 1) return;
                 playTransitionSound();
                 showSlide(current + 1);
             }
             if (e.key === "ArrowLeft") {
+                if (current <= 0) return;
                 playTransitionSound();
                 showSlide(current - 1);
             }
             if (e.key.toLowerCase() === "m") {
                 toggleMusic();
             }
+            if (e.key === "+" || e.key === "=") {
+                bgMusic.volume = Math.min(1, +(bgMusic.volume + 0.1).toFixed(1));
+                updateAudioUI(!bgMusic.paused);
+            }
+            if (e.key === "-" || e.key === "_") {
+                bgMusic.volume = Math.max(0, +(bgMusic.volume - 0.1).toFixed(1));
+                updateAudioUI(!bgMusic.paused);
+            }
         });
 
         function showSlide(n) {
+            if (n < 0 || n >= slides.length) return;
             slides[current].classList.remove("active");
-            current = (n + slides.length) % slides.length;
+            current = n;
             slides[current].classList.add("active");
             document.getElementById("slide-indicator").textContent = `Slide ${current + 1} / ${slides.length}`;
 
@@ -723,34 +959,43 @@
             const img = document.getElementById("hacker-pic");
             let count = 0;
             const interval = setInterval(() => {
-                img.style.filter = `hue-rotate(${Math.random() * 360}deg) contrast(${1 + Math.random()}) saturate(${Math.random() * 3}) invert(${Math.random() > 0.95 ? 1 : 0})`;
-                setTimeout(() => { img.style.filter = "none"; }, 50);
+                img.style.filter = `hue-rotate(${Math.random() * 360}deg) contrast(${1.2 + Math.random()}) saturate(${Math.random() * 3}) invert(${Math.random() > 0.9 ? 1 : 0})`;
+                img.style.transform = `translate(${(Math.random() - 0.5) * 14}px, ${(Math.random() - 0.5) * 8}px)`;
+                setTimeout(() => {
+                    img.style.filter = "none";
+                    img.style.transform = "translate(0, 0)";
+                }, 55);
                 count++;
-                if (count > 8) clearInterval(interval);
-            }, 120);
+                if (count > 7) clearInterval(interval);
+            }, 110);
         }
 
         setInterval(() => {
-            if (current === 1 && Math.random() > 0.7) {
+            if (current === 1 && Math.random() > 0.65) {
                 playGlitchSound();
                 glitchAnimation();
             }
-        }, 4500);
+        }, 4200);
 
-        // === MATRIX SLIDE 1 ===
+        // === MATRIX CONTÍNUO EM TODO O FUNDO ===
         const canvas = document.getElementById("matrix-canvas");
         const ctx = canvas.getContext("2d");
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+
+        function resizeMatrix() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeMatrix();
+        window.addEventListener("resize", resizeMatrix);
 
         const chars = "0101010101010101abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ@#$%^&*";
         const fontSize = 16;
-        const columns = canvas.width / fontSize;
+        const columns = Math.floor(window.innerWidth / fontSize);
         const drops = [];
-        for (let x = 0; x < columns; x++) drops[x] = 1;
+        for (let x = 0; x < columns; x++) drops[x] = Math.random() * -50;
 
         function drawMatrix() {
-            ctx.fillStyle = "rgba(3, 5, 10, 0.05)";
+            ctx.fillStyle = "rgba(3, 5, 10, 0.06)";
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.fillStyle = "#00ff41";
             ctx.font = fontSize + "px monospace";
@@ -761,7 +1006,7 @@
                 drops[i]++;
             }
         }
-        setInterval(drawMatrix, 33);
+        setInterval(drawMatrix, 35);
 
         // === SINCRONIA COM PLANILHA ===
         function maskStr(str) {
