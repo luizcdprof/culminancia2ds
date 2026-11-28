@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel ao Vivo | Cybersecurity 2026</title>
+    <style>
+        body {
+            background: #0f172a;
+            color: #f8fafc;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #38bdf8;
+            margin-bottom: 16px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: #1e293b;
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 5px solid #38bdf8;
+        }
+
+        .stat-card.danger {
+            border-left-color: #f43f5e;
+        }
+
+        .stat-num {
+            font-size: 38px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            background: #0284c7;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>📡 Monitoramento em Tempo Real — 2DS Vila Bela</h1>
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-num" id="cnt-form">0</div>
+            <div class="stat-label">Pessoas que entregaram dados no formulário</div>
+        </div>
+        <div class="stat-card danger">
+            <div class="stat-num" id="cnt-qr">0</div>
+            <div class="stat-label">Curiosos que escanearam o QR Code (powned.html)</div>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Hora</th>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Rede Social</th>
+                <th>Nascimento</th>
+            </tr>
+        </thead>
+        <tbody id="tbody-dados"></tbody>
+    </table>
+
+    <script>
+        const API_URL = "COLE_SUA_URL_DO_APPS_SCRIPT_AQUI";
+
+        async function atualizar() {
+            try {
+                const res = await fetch(API_URL);
+                const data = await res.json();
+                document.getElementById("cnt-form").textContent = data.totalForms;
+                document.getElementById("cnt-qr").textContent = data.totalQrScans;
+
+                const tbody = document.getElementById("tbody-dados");
+                tbody.innerHTML = data.capturas.slice().reverse().map(c => `
+        <tr>
+            <td>${c.hora}</td>
+            <td><b>${c.nome}</b></td>
+            <td>${c.email}</td>
+            <td>${c.social}</td>
+            <td>${c.nasc}</td>
+        </tr>
+    `).join("");
+            } catch (e) { }
+        }
+        atualizar();
+        setInterval(atualizar, 4000);
+    </script>
+</body>
+
+</html>
