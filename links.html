@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CENTRAL DE LINKS // CYBERSECURITY 2DS VILA BELA</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #03050a;
+            color: #f1f5f9;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            padding: 48px 24px 64px 24px;
+            position: relative;
+        }
+
+        .cyber-bg {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(15, 23, 42, 0.75) 0%, rgba(3, 5, 10, 0.96) 90%),
+                linear-gradient(rgba(0, 255, 65, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 44px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0, 229, 255, 0.14);
+            border: 2px solid #00e5ff;
+            color: #00e5ff;
+            padding: 8px 24px;
+            border-radius: 99px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 54px);
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(90deg, #00ff41, #00e5ff, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 18px;
+            color: #94a3b8;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 26px;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.9);
+            border: 2px solid #1e293b;
+            border-radius: 20px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #00e5ff;
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.75), 0 0 25px rgba(0, 229, 255, 0.18);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #00ff41, #00e5ff);
+        }
+
+        .card.danger::before {
+            background: linear-gradient(90deg, #f43f5e, #fb7185);
+        }
+
+        .card.danger:hover {
+            border-color: #f43f5e;
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.75), 0 0 25px rgba(244, 63, 94, 0.2);
+        }
+
+        .card.gold::before {
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+        }
+
+        .card.gold:hover {
+            border-color: #fbbf24;
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.75), 0 0 25px rgba(251, 191, 36, 0.2);
+        }
+
+        .card-tag {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #00e5ff;
+            margin-bottom: 8px;
+        }
+
+        .card.danger .card-tag {
+            color: #fb7185;
+        }
+
+        .card.gold .card-tag {
+            color: #fbbf24;
+        }
+
+        .card h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #f8fafc;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 15.5px;
+            color: #cbd5e1;
+            line-height: 1.55;
+            margin-bottom: 20px;
+        }
+
+        .card-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: auto;
+        }
+
+        .url-box {
+            background: #060a12;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 14px;
+            color: #00ff41;
+            word-break: break-all;
+        }
+
+        .btn-access {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 14px 20px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #00ff41, #00e5ff);
+            color: #03050a;
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: opacity 0.2s, transform 0.15s;
+        }
+
+        .card.danger .btn-access {
+            background: linear-gradient(90deg, #f43f5e, #fb7185);
+            color: #ffffff;
+        }
+
+        .card.gold .btn-access {
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+            color: #03050a;
+        }
+
+        .btn-access:hover {
+            opacity: 0.9;
+            transform: scale(1.01);
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 28px 14px 48px 14px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cyber-bg"></div>
+
+    <div class="wrapper">
+        <header>
+            <div class="badge">Projeto de Culminância 2026 • 2DS Vila Bela</div>
+            <h1>Central de Links do Projeto</h1>
+            <p>Painel rápido com todas as telas da apresentação, roteiro de ensaio, simulações ao vivo e links de
+                captura.</p>
+        </header>
+
+        <div class="cards-grid">
+
+            <!-- Card 1: Roteiro em PDF -->
+            <div class="card gold">
+                <div>
+                    <div class="card-tag">Documento de Ensaio • Equipe</div>
+                    <h2>Roteiro &amp; Papéis (PDF)</h2>
+                    <p>Documento completo com a divisão de funções, falas do narrador, deixas de cena e checklist
+                        técnico para a apresentação.</p>
+                </div>
+                <div class="card-footer">
+                    <div class="url-box">roteiro.pdf</div>
+                    <a href="roteiro.pdf" target="_blank" class="btn-access">ACESSAR</a>
+                </div>
+            </div>
+
+            <!-- Card 2: Apresentação Principal -->
+            <div class="card">
+                <div>
+                    <div class="card-tag">TV Direita • Palco</div>
+                    <h2>Apresentação de Slides</h2>
+                    <p>Slides interativos da palestra com efeitos sonoros, trilha de fundo contínua, glitch visual e
+                        placar ao vivo conectado à planilha.</p>
+                </div>
+                <div class="card-footer">
+                    <div class="url-box">slides.html</div>
+                    <a href="slides.html" target="_blank" class="btn-access">ACESSAR</a>
+                </div>
+            </div>
+
+            <!-- Card 3: Tela Inicial QR Code -->
+            <div class="card">
+                <div>
+                    <div class="card-tag">TV Esquerda • Isca Visual</div>
+                    <h2>Tela de QR Code &amp; Links</h2>
+                    <p>Tela exibida antes do início da apresentação com o QR Code de curiosidade e os dois endereços
+                        alternativos encurtados.</p>
+                </div>
+                <div class="card-footer">
+                    <div class="url-box">qrcode.html</div>
+                    <a href="qrcode.html" target="_blank" class="btn-access">ACESSAR</a>
+                </div>
+            </div>
+
+            <!-- Card 4: Simulação Terminal Hacker -->
+            <div class="card">
+                <div>
+                    <div class="card-tag">TV Esquerda • Ato 1</div>
+                    <h2>Simulador de Terminal Hacker</h2>
+                    <p>Interface de linha de comando cinematográfica com digitação automática (whois, nmap, hydra, ssh)
+                        e invasão fictícia.</p>
+                </div>
+                <div class="card-footer">
+                    <div class="url-box">action.html</div>
+                    <a href="action.html" target="_blank" class="btn-access">ACESSAR</a>
+                </div>
+            </div>
+
+            <!-- Card 5: Formulário da Infiltrada -->
+            <div class="card danger">
+                <div>
+                    <div class="card-tag">Engenharia Social • Tablet</div>
+                    <h2>Formulário Falso (Sorteio / Votação)</h2>
+                    <p>Página usada na abordagem amigável com a plateia para demonstrar como dados pessoais são
+                        entregues por confiança.</p>
+                </div>
+                <div class="card-footer">
+                    <div class="url-box">index.html</div>
+                    <a href="index.html" target="_blank" class="btn-access">ACESSAR</a>
+                </div>
+            </div>
+
+            <!-- Card 6: Página Powned -->
+            <div class="card danger">
+                <div>
+                    <div class="card-tag">Experimento QR Code</div>
+                    <h2>Alerta de Captura (Powned)</h2>
+                    <p>Página de destino acionada quando alguém escaneia o QR Code desconhecido por curiosidade,
+                        contabilizando o acesso na planilha.</p>
+                </div>
+                <div class="card-footer">
+                    <div class="url-box">powned.html</div>
+                    <a href="powned.html" target="_blank" class="btn-access">ACESSAR</a>
+                </div>
+            </div>
+
+            <!-- Card 7: Link Encurtado 1 (Bitly) -->
+            <div class="card">
+                <div>
+                    <div class="card-tag">Atalho Alternativo 01</div>
+                    <h2>Link Curto — Bit.ly</h2>
+                    <p>Endereço curto alternativo exibido abaixo do QR Code para digitação rápida no navegador do
+                        celular.</p>
+                </div>
+                <div class="card-footer">
+                    <div class="url-box">https://bit.ly/4fYtgUx</div>
+                    <a href="https://bit.ly/4fYtgUx" target="_blank" class="btn-access">ACESSAR</a>
+                </div>
+            </div>
+
+            <!-- Card 8: Link Encurtado 2 (TinyURL) -->
+            <div class="card">
+                <div>
+                    <div class="card-tag">Atalho Alternativo 02</div>
+                    <h2>Link Curto — TinyURL</h2>
+                    <p>Segundo endereço curto personalizado da turma (vb2ds) para facilitar o acesso manual da plateia.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <div class="url-box">https://tinyurl.com/vb2ds</div>
+                    <a href="https://tinyurl.com/vb2ds" target="_blank" class="btn-access">ACESSAR</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
