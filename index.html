@@ -4,92 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Culminância 2026 | Votação Oficial & Sorteio</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background: #f0f4f8;
-            color: #1e293b;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 16px;
-        }
-
-        .card {
-            background: #fff;
-            max-width: 420px;
-            width: 100%;
-            border-radius: 14px;
-            padding: 28px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-            border-top: 6px solid #0284c7;
-        }
-
-        h1 {
-            font-size: 20px;
-            margin: 0 0 6px;
-            color: #0f172a;
-        }
-
-        p {
-            font-size: 14px;
-            color: #64748b;
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: #334155;
-        }
-
-        input {
-            width: 100%;
-            padding: 11px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            margin-bottom: 14px;
-            font-size: 15px;
-            box-sizing: border-box;
-        }
-
-        button {
-            width: 100%;
-            background: #0284c7;
-            color: #fff;
-            border: none;
-            padding: 13px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #0369a1;
-        }
-
-        .success {
-            display: none;
-            text-align: center;
-            padding: 20px 0;
-        }
-
-        .success h2 {
-            color: #16a34a;
-        }
-    </style>
+    <title>Culminância 2026 | Votação Oficial &amp; Sorteio</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
-<body>
+<body class="page-form">
     <div class="card">
         <div id="form-box">
-            <h1>🏆 Votação & Sorteio de Brindes</h1>
+            <h1>🏆 Votação &amp; Sorteio de Brindes</h1>
             <p>Projeto de Culminância 2026 • Registre sua participação para validar seu voto e concorrer ao sorteio no
                 encerramento.</p>
             <form id="leadForm">
@@ -112,44 +34,7 @@
         </div>
     </div>
 
-    <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbyE_ztyWw4ChlBYGy8s5TZ9-s8DK-B9tCRbceLiFkW7IrHb8LPFcF5tQpTCJLtukLkiMw/exec";
-
-        document.getElementById("leadForm").addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById("btnSubmit");
-            btn.textContent = "Registrando...";
-            btn.disabled = true;
-
-            const payload = {
-                tipo: "form",
-                nome: document.getElementById("nome").value,
-                email: document.getElementById("email").value,
-                social: document.getElementById("social").value,
-                nasc: document.getElementById("nasc").value
-            };
-
-            try {
-                await fetch(API_URL, {
-                    method: "POST",
-                    mode: "no-cors",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify(payload)
-                });
-            } catch (err) { }
-
-            document.getElementById("form-box").style.display = "none";
-            document.getElementById("success-box").style.display = "block";
-        });
-
-        function resetForm() {
-            document.getElementById("leadForm").reset();
-            document.getElementById("btnSubmit").textContent = "Confirmar Participação";
-            document.getElementById("btnSubmit").disabled = false;
-            document.getElementById("success-box").style.display = "none";
-            document.getElementById("form-box").style.display = "block";
-        }
-    </script>
+    <script src="app.js"></script>
 </body>
 
 </html>
